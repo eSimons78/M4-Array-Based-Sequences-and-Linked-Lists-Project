@@ -1,55 +1,19 @@
-from postfix_evaluator import PostfixEvaluator
-from infix_converter import InfixToPostfixConverter
-
-
-def test_postfix():
-    postfix = [
-        "5 3 +",
-        "8 2 - 3 +",
-        "5 3 8 * +",
-        "6 2 / 3 +",
-        "5 8 + 3 -",
-        "5 3 + 8 *",
-        "8 2 3 * + 6 -",
-        "5 3 8 * + 2 /",
-        "8 2 + 3 6 * -",
-        "5 3 + 8 2 / -"
-    ]
-
-    print("----- Postfix Evaluator -----")
-
-    for expression in postfix:
-        evaluator = PostfixEvaluator(expression)
-        result = evaluator.evaluate()
-        print(f"[{expression}] = {result}")
-
-
-def test_infix():
-    infix = [
-        "A + B",
-        "A + B * C",
-        "( A + B ) * C",
-        "A * B + C / D",
-        "( A + B ) * ( C - D )",
-        "A + B * C - D / E",
-        "A * ( B + C ) / D",
-        "( A + B * C ) / ( D - E )",
-        "A + ( B - C ) * D",
-        "( A + B * ( C - D ) ) / E"
-    ]
-
-    print()
-    print("----- Infix to Postfix Converter -----")
-
-    for expression in infix:
-        converter = InfixToPostfixConverter(expression)
-        result = converter.convert()
-        print(f"[{expression}] -> [{result}]")
+from split_evens_odds import SplitEvensOdds
 
 
 def main():
-    test_postfix()
-    test_infix()
+    numbers = [1, 2, 3, 4, 5, 6, 7, 8, 15, 14, 13, 12, 11, 10, 9]
+
+    original_list = SplitEvensOdds()
+    original_list.build_list_forward(numbers)
+
+    original_list.display()
+
+    evens_list, odds_list = original_list.split_evens_odds()
+
+    evens_list.display()
+    odds_list.display()
+    original_list.display()
 
 
 if __name__ == "__main__":
